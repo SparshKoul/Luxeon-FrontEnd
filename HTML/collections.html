@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxeon - Collections</title>
+  <link rel="stylesheet" href="/CSS/collections.css">
+  <!-- Optionally, add the following line if index.css contains hamburger/mobile nav styles not present in collections.css -->
+  <!-- <link rel="stylesheet" href="/CSS/index.css"> -->
+</head>
+
+<body>
+  <!-- Hamburger Button (match index.html) -->
+  <button id="hamburger" class="hamburger" type="button" aria-label="Toggle navigation">
+    <span class="hamburger-bar"></span>
+    <span class="hamburger-bar"></span>
+    <span class="hamburger-bar"></span>
+  </button>
+  <nav id="mobile-nav" class="mobile-nav">
+    <button id="mobile-nav-close" class="mobile-nav-close" aria-label="Close navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke="currentColor">
+        <line x1="6" y1="6" x2="18" y2="18" stroke-linecap="round" />
+        <line x1="6" y1="18" x2="18" y2="6" stroke-linecap="round" />
+      </svg>
+    </button>
+    <a href="/HTML/index.html" class="mobile-nav-link">Home</a>
+    <a href="/HTML/index.html#collections" class="mobile-nav-link">Collections</a>
+    <a href="/HTML/index.html#about" class="mobile-nav-link">About</a>
+    <a href="/HTML/index.html#features" class="mobile-nav-link">Features</a>
+    <a href="/HTML/index.html#contact" class="mobile-nav-link">Contact</a>
+    <a href="/HTML/about.html" class="mobile-nav-link">About Us</a>
+    <a href="/HTML/login.html" class="mobile-nav-link">Login / Sign Up</a>
+  </nav>
+  <header class="header">
+    <div class="container">
+      <div class="header-wrapper">
+        <!-- Logo -->
+        <a href="#" class="logo">
+          <span>LUXEON</span>
+          <svg class="star-icon" width="17" height="18" viewBox="0 0 17 18">
+            <path
+              d="M 0 9 C 7.173 9.733 7.767 10.327 8.5 17.5 C 9.233 10.326 9.827 9.733 17 9 C 9.827 8.267 9.233 7.673 8.5 0.5 C 7.767 7.673 7.173 8.267 0 9 Z"
+              fill="currentColor" />
+          </svg>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="desktop-nav">
+          <a href="/HTML/index.html" class="nav-link">Home</a>
+          <a href="/HTML/index.html" class="nav-link">Collections</a>
+          <a href="/HTML/index.html" class="nav-link">Overview</a>
+          <a href="/HTML/index.html" class="nav-link">Features</a>
+          <a href="/HTML/index.html" class="nav-link">Contact</a>
+          <a href="/HTML/about.html" class="nav-link">About us</a>
+
+          <a href="/HTML/login.html" class="nav-link">Login / Sign Up</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+
+  <section id="collections" class="collections">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Find Your Perfect Fit</h2>
+        <p class="section-description">Discover our full range of clothing collections, crafted to match every
+          style,
+          mood, and occasion. From minimal everyday essentials to bold statement outfits, explore unique designs
+          that
+          combine comfort, quality, and trend. Find the perfect collection that speaks to your individuality and
+          upgrade
+          your wardrobe effortlessly.</p>
+      </div>
+
+      <div class="collections-grid">
+
+      </div>
+
+  </section>
+  <script>
+    // Hamburger menu toggle script (match index.html)
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobile-nav');
+    const mobileNavClose = document.getElementById('mobile-nav-close');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    function openMobileNav() {
+      hamburger.classList.add('active');
+      mobileNav.classList.add('active');
+      document.body.classList.add('mobile-nav-open');
+    }
+    function closeMobileNav() {
+      hamburger.classList.remove('active');
+      mobileNav.classList.remove('active');
+      document.body.classList.remove('mobile-nav-open');
+    }
+
+    hamburger.addEventListener('click', openMobileNav);
+    mobileNavClose.addEventListener('click', closeMobileNav);
+    mobileNavLinks.forEach(link => link.addEventListener('click', closeMobileNav));
+
+    let cardContainer = document.querySelector(".collections-grid")
+    let cards = []
+    async function displayAlbums() {
+      let a = await fetch(`/collections/`)
+      let response = await a.text();
+      // console.log(response)
+      let div = document.createElement("div")
+      div.innerHTML = response;
+      let anchors = div.getElementsByTagName("a")
+      let array = Array.from(anchors)
+      for (let index = 0; index < array.length; index++) {
+        const e = array[index];
+
+
+        if (e.href.includes("/collections/")) {
+          let folder = e.href.split("/").slice(-1)[0]
+          console.log(folder)
+          // Get the metadata of the folder
+
+          let a = await fetch(`/collections/${folder}/info.json`)
+          let response = await a.json();
+          // console.log(response)
+          let card = `<div class="product-card">
+                    <div class="product-image">
+                    <img 
+                    src="/Collections/${folder}/cover.jpg" 
+                        alt="Urban Collection"
+                      />
+                      <div class="product-badge">NEW</div>
+                      </div>
+                      <div class="product-details">
+                      <h3 class="product-title">${response.title}</h3>
+                      <p class="product-description">${response.description}</p>
+                      <div class="product-footer">
+                      <span class="product-price">${response.PriceRange}</span>
+                      <a href="/Edits/template.html?collection=${folder}" class="product-link">
+                      Shop Now
+                      <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                      </svg>
+                      </a>
+                      </div>
+                      </div>
+                      </div>`
+          cards.push(card);
+          cardContainer.innerHTML = cards.join("")
+
+        }
+      }
+    }
+    displayAlbums();
+
+
+  </script>
+</body>
+
+</html>
